@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Overview — Ajay Sivakumar</title>
+  <meta name="description" content="Project overviews and user flows by Ajay Sivakumar, Associate Product Designer.">
+  <meta name="author" content="Ajay Sivakumar">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Lustria&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    /* ============================================================
+       OVERVIEW PAGE
+    ============================================================ */
+
+    .scroll-progress-bar {
+      position: fixed; top: 0; left: 0;
+      height: 3px; width: 0%;
+      background: linear-gradient(90deg, #E27344 0%, #1D4ED8 100%);
+      z-index: 9999; transition: width 0.1s linear;
+    }
+
+    /* Nav */
+    .ov-nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(250,249,245,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .ov-nav-inner {
+      max-width: var(--container-max); margin: 0 auto;
+      padding: 0 1.5rem; height: 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .ov-nav-back {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-sans); font-size: 0.88rem; font-weight: 500;
+      color: var(--text-secondary); text-decoration: none;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      transition: all var(--transition-fast);
+    }
+    .ov-nav-back:hover {
+      color: var(--text-primary); border-color: var(--border-strong);
+      background: var(--bg-hover); transform: translateX(-2px);
+    }
+    .ov-nav-brand {
+      display: flex; align-items: center; gap: 0.5rem;
+      text-decoration: none; color: var(--text-primary);
+      font-family: var(--font-sans); font-weight: 600; font-size: 0.95rem;
+    }
+    .ov-nav-tag {
+      font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-muted);
+      background: var(--bg-tag); border-radius: var(--radius-full);
+      padding: 0.28rem 0.75rem;
+    }
+
+    /* Hero */
+    .ov-hero {
+      background: linear-gradient(135deg, #121212 0%, #1a1a2e 60%, #16213e 100%);
+      padding: 4.5rem 1.5rem 3.5rem; position: relative; overflow: hidden;
+    }
+    .ov-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 80% 20%, rgba(226,115,68,0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 50% at 20% 80%, rgba(29,78,216,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .ov-hero-inner { max-width: var(--container-max); margin: 0 auto; position: relative; z-index: 1; }
+    .ov-hero-kicker {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.5); text-transform: uppercase;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-full); padding: 0.3rem 0.85rem; margin-bottom: 1.2rem;
+    }
+    .ov-hero-dot { width: 6px; height: 6px; border-radius: 50%; background: #E27344; }
+    .ov-hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 600; color: #fff; line-height: 1.18;
+      margin-bottom: 0.85rem; max-width: 640px;
+    }
+    .ov-hero-sub {
+      font-family: var(--font-sans); font-size: 1rem;
+      color: rgba(255,255,255,0.58); line-height: 1.65; max-width: 520px;
+    }
+
+    /* Tabs */
+    .ov-tabs-wrap {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky; top: 64px; z-index: 100;
+    }
+    .ov-tabs {
+      max-width: var(--container-max); margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex; gap: 0; overflow-x: auto; scrollbar-width: none;
+    }
+    .ov-tabs::-webkit-scrollbar { display: none; }
+    .ov-tab {
+      flex-shrink: 0;
+      display: flex; align-items: center; gap: 0.45rem;
+      padding: 0.85rem 1.1rem;
+      font-family: var(--font-sans); font-size: 0.84rem; font-weight: 500;
+      color: var(--text-muted); background: transparent;
+      border: none; border-bottom: 2px solid transparent;
+      cursor: pointer; transition: all var(--transition-fast); white-space: nowrap;
+    }
+    .ov-tab:hover { color: var(--text-primary); }
+    .ov-tab.active { color: var(--text-primary); border-bottom-color: #E27344; font-weight: 600; }
+    .ov-tab-num {
+      font-family: var(--font-mono); font-size: 0.62rem;
+      background: var(--bg-tag); padding: 0.14rem 0.42rem;
+      border-radius: var(--radius-sm); color: var(--text-subtle);
+    }
+    .ov-tab.active .ov-tab-num { background: rgba(226,115,68,0.12); color: #E27344; }
+
+    /* Body */
+    .ov-body { max-width: var(--container-max); margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+
+    /* Panels */
+    .ov-panel { display: none; }
+    .ov-panel.active {
+      display: block;
+      animation: fadeUp 0.38s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Project header */
+    .ov-project-header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2rem; margin-bottom: 2.5rem;
+    }
+    .ov-project-kicker {
+      display: flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.65rem;
+    }
+    .ov-kicker-dot { width: 5px; height: 5px; border-radius: 50%; background: #E27344; }
+    .ov-project-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 2.8vw, 1.85rem);
+      font-weight: 600; color: var(--text-primary);
+      line-height: 1.22; margin-bottom: 0.65rem;
+    }
+    .ov-project-tagline {
+      font-family: var(--font-sans); font-size: 0.93rem;
+      color: var(--text-secondary); line-height: 1.65;
+      max-width: 640px; margin-bottom: 1.2rem;
+    }
+    .ov-meta-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .ov-meta-pill {
+      font-family: var(--font-mono); font-size: 0.68rem;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      padding: 0.28rem 0.75rem;
+    }
+    .ov-meta-pill span { color: var(--text-subtle); margin-right: 0.25rem; }
+    .ov-full-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.55rem 1.1rem;
+      font-family: var(--font-sans); font-size: 0.84rem; font-weight: 500;
+      color: var(--text-primary); text-decoration: none;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      transition: all var(--transition-fast);
+      white-space: nowrap; flex-shrink: 0; align-self: flex-start;
+    }
+    .ov-full-btn:hover {
+      background: var(--bg-hover); border-color: var(--border-strong);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+    }
+
+    /* Section heading */
+    .ov-heading {
+      display: flex; align-items: center; gap: 0.7rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.15rem, 2.3vw, 1.42rem);
+      font-weight: 500; color: var(--text-primary);
+      margin-bottom: 1.1rem; padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .ov-heading-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px;
+      background: var(--bg-tag); border-radius: var(--radius-sm);
+      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 600;
+      color: var(--text-muted); flex-shrink: 0;
+    }
+
+    /* Overview paragraph */
+    .ov-overview-para {
+      font-family: var(--font-sans); font-size: 1rem;
+      line-height: 1.85; color: var(--text-secondary);
+      max-width: 740px;
+    }
+
+    /* Divider */
+    .ov-divider { border: none; border-top: 1px solid var(--border-subtle); margin: 2.5rem 0; }
+
+    /* Flow section */
+    .ov-flow-intro {
+      font-family: var(--font-sans); font-size: 0.93rem;
+      color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.1rem;
+    }
+    .ov-flow-diagram {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1.5rem;
+    }
+    .ov-flow-label {
+      font-family: var(--font-mono); font-size: 0.63rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 1.2rem;
+    }
+    .ov-flow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .ov-node {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 0.8rem 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      min-width: 110px;
+      transition: all var(--transition-fast);
+    }
+    .ov-node:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      transform: translateY(-2px);
+    }
+    .ov-node.first { border-color: #E27344; background: rgba(226,115,68,0.05); }
+    .ov-node-step {
+      font-family: var(--font-mono); font-size: 0.62rem;
+      color: var(--text-subtle); margin-bottom: 0.28rem;
+    }
+    .ov-node-title {
+      font-family: var(--font-sans); font-size: 0.8rem;
+      font-weight: 600; color: var(--text-primary); margin-bottom: 0.22rem;
+    }
+    .ov-node-desc {
+      font-family: var(--font-sans); font-size: 0.68rem;
+      color: var(--text-muted); line-height: 1.4;
+    }
+    .ov-arrow { color: var(--text-subtle); font-size: 0.95rem; }
+
+    /* Responsive */
+    @media (max-width: 680px) {
+      .ov-project-header { flex-direction: column; }
+      .ov-flow-row { flex-direction: column; align-items: flex-start; }
+      .ov-arrow { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Nav -->
+  <nav class="ov-nav">
+    <div class="ov-nav-inner">
+      <a href="index.html" class="ov-nav-back">← Back to Portfolio</a>
+      <a href="index.html" class="ov-nav-brand">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 4L28 26H4L16 4Z" stroke="#E27344" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M16 12L22 24H10L16 12Z" fill="#E27344" fill-opacity="0.2" stroke="#E27344" stroke-width="1.8"/>
+        </svg>
+        Ajay Sivakumar
+      </a>
+      <span class="ov-nav-tag">Project Overview</span>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="ov-hero">
+    <div class="ov-hero-inner">
+      <div class="ov-hero-kicker">
+        <span class="ov-hero-dot"></span>
+        <span>Overview &amp; Flows</span>
+      </div>
+      <h1 class="ov-hero-title">Project Overview</h1>
+      <p class="ov-hero-sub">What each project was about and how the user flows were structured — nothing more.</p>
+    </div>
+  </header>
+
+  <!-- Tabs -->
+  <div class="ov-tabs-wrap">
+    <div class="ov-tabs" role="tablist">
+      <button class="ov-tab active" data-panel="nimbus">    <span class="ov-tab-num">01</span> Nimbus AI</button>
+      <button class="ov-tab"        data-panel="elearning"> <span class="ov-tab-num">02</span> E-Learning</button>
+      <button class="ov-tab"        data-panel="ecommerce"> <span class="ov-tab-num">03</span> E-Commerce</button>
+      <button class="ov-tab"        data-panel="govhub">    <span class="ov-tab-num">04</span> Gov Hub</button>
+      <button class="ov-tab"        data-panel="corporate"> <span class="ov-tab-num">05</span> Corporate</button>
+    </div>
+  </div>
+
+  <main class="ov-body">
+
+    <!-- ══════════════════════════════════════════
+         01 — NIMBUS AI
+    ══════════════════════════════════════════ -->
+    <div class="ov-panel active" id="panel-nimbus">
+
+      <div class="ov-project-header">
+        <div>
+          <div class="ov-project-kicker"><span class="ov-kicker-dot"></span> 01 · B2B Product Design / AI Product UX</div>
+          <h2 class="ov-project-title">Nimbus AI — Designing a simple way to test AI agents before they talk to real customers.</h2>
+          <p class="ov-project-tagline">A testing platform for chatbots and voice bots. I designed the core flows, from the very first empty screen to the final test results.</p>
+          <div class="ov-meta-row">
+            <span class="ov-meta-pill"><span>Role</span> Associate Product Designer</span>
+            <span class="ov-meta-pill"><span>Company</span> QualityKiosk Technologies · Bangalore</span>
+            <span class="ov-meta-pill"><span>Timeline</span> June 2025 – Present</span>
+            <span class="ov-meta-pill"><span>Platform</span> Enterprise AI Agent Testing Platform</span>
+          </div>
+        </div>
+        <a href="project.html?id=qualitykiosk" class="ov-full-btn">Full Case Study →</a>
+      </div>
+
+      <!-- Overview -->
+      <h3 class="ov-heading"><span class="ov-heading-num">01</span> Project Overview</h3>
+      <p class="ov-overview-para">
+        Nimbus AI is a testing platform for chatbots and voice bots. Think of it as a driving test for AI. Before a company puts a bot in front of customers, Nimbus runs many practice conversations and shows where the bot passes or fails. I designed the core flows of the product, from the very first empty screen to the final test results.
+      </p>
+
+      <hr class="ov-divider">
+
+      <!-- User Flows -->
+      <h3 class="ov-heading"><span class="ov-heading-num">07</span> Selected Work — The 5 Core Flows</h3>
+      <p class="ov-flow-intro">Nimbus AI is structured around five interconnected flows. Each flow has been designed from empty state through to fully populated listing and detail views.</p>
+
+      <div class="ov-flow-diagram">
+        <div class="ov-flow-label">Platform Architecture — 5 Core Flows</div>
+        <div class="ov-flow-row">
+          <div class="ov-node first">
+            <span class="ov-node-step">01</span>
+            <span class="ov-node-title">Project Flow</span>
+            <span class="ov-node-desc">Workspace framing — empty, create &amp; listing states</span>
+          </div>
+          <span class="ov-arrow">→</span>
+          <div class="ov-node">
+            <span class="ov-node-step">02</span>
+            <span class="ov-node-title">Agent Flow</span>
+            <span class="ov-node-desc">Agent connection — empty, create, listing &amp; details page</span>
+          </div>
+          <span class="ov-arrow">→</span>
+          <div class="ov-node">
+            <span class="ov-node-step">03</span>
+            <span class="ov-node-title">Dataset Flow</span>
+            <span class="ov-node-desc">Test banks — empty, create/generate &amp; configure run</span>
+          </div>
+          <span class="ov-arrow">→</span>
+          <div class="ov-node">
+            <span class="ov-node-step">04</span>
+            <span class="ov-node-title">Personalities Flow</span>
+            <span class="ov-node-desc">Virtual callers — empty, create &amp; listing</span>
+          </div>
+          <span class="ov-arrow">→</span>
+          <div class="ov-node">
+            <span class="ov-node-step">05</span>
+            <span class="ov-node-title">Results &amp; Runs</span>
+            <span class="ov-node-desc">Runs page, run results &amp; conversation view</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         02 — E-LEARNING
+    ══════════════════════════════════════════ -->
+    <div class="ov-panel" id="panel-elearning">
+
+      <div class="ov-project-header">
+        <div>
+          <div class="ov-project-kicker"><span class="ov-kicker-dot"></span> 02 · UX/UI Design</div>
+          <h2 class="ov-project-title">E-learning Platform — Simplified Course Discovery &amp; Learning Architecture</h2>
+          <p class="ov-project-tagline">Designed a user-friendly learning experience focused on simplified navigation, responsive layouts, and better content discovery.</p>
+          <div class="ov-meta-row">
+            <span class="ov-meta-pill"><span>Role</span> UX/UI Designer</span>
+            <span class="ov-meta-pill"><span>Company</span> Anuvic Designs / Concept</span>
+            <span class="ov-meta-pill"><span>Timeline</span> 8 Weeks</span>
+            <span class="ov-meta-pill"><span>Platform</span> Responsive Web Application</span>
+          </div>
+        </div>
+        <a href="project.html?id=elearning" class="ov-full-btn">Full Case Study →</a>
+      </div>
+
+      <h3 class="ov-heading"><span class="ov-heading-num">01</span> Project Overview</h3>
+      <p class="ov-overview-para">
+        The E-learning Platform was designed to remove friction for digital learners seeking online certifications and self-paced modular education. The primary challenge was that traditional course portals suffer from cognitive overload: fragmented category trees, hidden lesson progress, and disjointed mobile experiences. The solution re-architected the learning portal into a distraction-free environment centered on modular course discovery and clear lesson milestones.
+      </p>
+
+      <hr class="ov-divider">
+
+      <h3 class="ov-heading"><span class="ov-heading-num">07</span> User Flows and Information Architecture</h3>
+      <p class="ov-flow-intro">A simplified three-tier information hierarchy: Dashboard → Course Overview &amp; Syllabus → Focused Learning Workspace.</p>
+
+      <div class="ov-flow-diagram">
+        <div class="ov-flow-label">Platform Architecture — 4 Core Flows</div>
+        <div class="ov-flow-row">
+          <div class="ov-node first">
+            <span class="ov-node-step">01</span>
+            <span class="ov-node-title">Global Dashboard</span>
+            <span class="ov-node-desc">Active courses &amp; Next Up lesson</span>
+          </div>
+          <span class="ov-arrow">→</span>
+          <div class="ov-node">
+            <span class="ov-node-step">02</span>
+            <span class="ov-node-title">Course Hub</span>
+            <span class="ov-node-desc">Module syllabus &amp; completion</span>
+          </div>
+          <span class="ov-arrow">→</span>
+          <div class="ov-node">
+            <span class="ov-node-step">03</span>
+            <span class="ov-node-title">Lesson Workspace</span>
+            <span class="ov-node-desc">Video player + synchronized notes</span>
+          </div>
+          <span class="ov-arrow">→</span>
+          <div class="ov-node">
+            <span class="ov-node-step">04</span>
+            <span class="ov-node-title">Quiz &amp; Milestone</span>
+            <span class="ov-node-desc">Knowledge check &amp; certificate trigger</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         03 — E-COMMERCE
+    ══════════════════════════════════════════ -->
+    <div class="ov-panel" id="panel-ecommerce">
+
+      <div class="ov-project-header">
+        <div>
+          <div class="ov-project-kicker"><span class="ov-kicker-dot"></span> 03 · Product and UX Design</div>
+          <h2 class="ov-project-title">E-commerce Experience — Streamlining Product Discovery &amp; Purchase Flow</h2>
+          <p class="ov-project-tagline">Created intuitive navigation and responsive shopping interfaces to make product discovery and online shopping easier.</p>
+          <div class="ov-meta-row">
+            <span class="ov-meta-pill"><span>Role</span> Product &amp; UX Designer</span>
+            <span class="ov-meta-pill"><span>Company</span> Anuvic Designs / Concept</span>
+            <span class="ov-meta-pill"><span>Timeline</span> 6 Weeks</span>
+            <span class="ov-meta-pill"><span>Platform</span> Mobile-First Responsive Web</span>
+          </div>
+        </div>
+        <a href="project.html?id=ecommerce" class="ov-full-btn">Full Case Study →</a>
+      </div>
+
+      <h3 class="ov-heading"><span class="ov-heading-num">01</span> Project Overview</h3>
+      <p class="ov-overview-para">
+        Designed an intuitive, responsive retail shopping experience focused on reducing cognitive friction during product search, category filtering, and checkout completion. By eliminating unnecessary intermediate screens and organizing product specifications into scannable visual groups, the interface enables shoppers to find relevant items and make informed buying decisions swiftly.
+      </p>
+
+      <hr class="ov-divider">
+
+      <h3 class="ov-heading"><span class="ov-heading-num">07</span> User Flows and Information Architecture</h3>
+      <p class="ov-flow-intro">Optimized linear shopping flow with instant access to cart review at any stage.</p>
+
+      <div class="ov-flow-diagram">
+        <div class="ov-flow-label">Platform Architecture — 4 Core Flows</div>
+        <div class="ov-flow-row">
+          <div class="ov-node first">
+            <span class="ov-node-step">01</span>
+            <span class="ov-node-title">Category Search</span>
+            <span class="ov-node-desc">Smart autocomplete &amp; instant tags</span>
+          </div>
+          <span class="ov-arrow">→</span>
+          <div class="ov-node">
+            <span class="ov-node-step">02</span>
+            <span class="ov-node-title">Facet Filtering</span>
+            <span class="ov-node-desc">Non-destructive bottom-sheet filters</span>
+          </div>
+          <span class="ov-arrow">→</span>
+          <div class="ov-node">
+            <span class="ov-node-step">03</span>
+            <span class="ov-node-title">Scannable PDP</span>
+            <span class="ov-node-desc">Specifications, reviews &amp; sticky CTA</span>
+          </div>
+          <span class="ov-arrow">→</span>
+          <div class="ov-node">
+            <span class="ov-node-step">04</span>
+            <span class="ov-node-title">Express Checkout</span>
+            <span class="ov-node-desc">Address autofill &amp; payment gateway</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         04 — GOV HUB
+    ══════════════════════════════════════════ -->
+    <div class="ov-panel" id="panel-govhub">
+
+      <div class="ov-project-header">
+        <div>
+          <div class="ov-project-kicker"><span class="ov-kicker-dot"></span> 04 · Web Design</div>
+          <h2 class="ov-project-title">Government Innovation Hub — Public Incubation &amp; Mentorship Portal</h2>
+          <p class="ov-project-tagline">Collaborated with a project manager on a website highlighting incubation programs, mentorship opportunities, and sustainable innovation initiatives.</p>
+          <div class="ov-meta-row">
+            <span class="ov-meta-pill"><span>Role</span> Web &amp; UI/UX Designer</span>
+            <span class="ov-meta-pill"><span>Company</span> Collaboration with Project Manager</span>
+            <span class="ov-meta-pill"><span>Timeline</span> 7 Weeks</span>
+            <span class="ov-meta-pill"><span>Platform</span> Accessible Public Web Portal</span>
+          </div>
+        </div>
+        <a href="project.html?id=govhub" class="ov-full-btn">Full Case Study →</a>
+      </div>
+
+      <h3 class="ov-heading"><span class="ov-heading-num">01</span> Project Overview</h3>
+      <p class="ov-overview-para">
+        The Government Innovation Hub portal was conceptualized to provide entrepreneurs, academic researchers, and early-stage startup founders transparent access to government-backed incubation programs, seed grants, and mentor networks. Working closely with a project manager, the design prioritized high accessibility, structured program discovery, and clear application workflows.
+      </p>
+
+      <hr class="ov-divider">
+
+      <h3 class="ov-heading"><span class="ov-heading-num">07</span> User Flows and Information Architecture</h3>
+      <p class="ov-flow-intro">Structured founder onboarding and program discovery pathway.</p>
+
+      <div class="ov-flow-diagram">
+        <div class="ov-flow-label">Platform Architecture — 4 Core Flows</div>
+        <div class="ov-flow-row">
+          <div class="ov-node first">
+            <span class="ov-node-step">01</span>
+            <span class="ov-node-title">Landing Hub</span>
+            <span class="ov-node-desc">Search programs by domain &amp; startup stage</span>
+          </div>
+          <span class="ov-arrow">→</span>
+          <div class="ov-node">
+            <span class="ov-node-step">02</span>
+            <span class="ov-node-title">Eligibility Check</span>
+            <span class="ov-node-desc">3-question rapid pre-qualification</span>
+          </div>
+          <span class="ov-arrow">→</span>
+          <div class="ov-node">
+            <span class="ov-node-step">03</span>
+            <span class="ov-node-title">Program Details</span>
+            <span class="ov-node-desc">Benefits, mentors, milestone timeline</span>
+          </div>
+          <span class="ov-arrow">→</span>
+          <div class="ov-node">
+            <span class="ov-node-step">04</span>
+            <span class="ov-node-title">Application Portal</span>
+            <span class="ov-node-desc">Multi-step documentation submission</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         05 — CORPORATE
+    ══════════════════════════════════════════ -->
+    <div class="ov-panel" id="panel-corporate">
+
+      <div class="ov-project-header">
+        <div>
+          <div class="ov-project-kicker"><span class="ov-kicker-dot"></span> 05 · UI/UX and Visual Design</div>
+          <h2 class="ov-project-title">Corporate Website — Brand Identity, Visual Hierarchy &amp; Digital Trust</h2>
+          <p class="ov-project-tagline">Designed a clean, professional digital experience focused on company identity, clear communication, and user trust.</p>
+          <div class="ov-meta-row">
+            <span class="ov-meta-pill"><span>Role</span> UI/UX &amp; Visual Designer</span>
+            <span class="ov-meta-pill"><span>Company</span> Anuvic Designs / Client Work</span>
+            <span class="ov-meta-pill"><span>Timeline</span> 5 Weeks</span>
+            <span class="ov-meta-pill"><span>Platform</span> Corporate Enterprise Web</span>
+          </div>
+        </div>
+        <a href="project.html?id=corporate" class="ov-full-btn">Full Case Study →</a>
+      </div>
+
+      <h3 class="ov-heading"><span class="ov-heading-num">01</span> Project Overview</h3>
+      <p class="ov-overview-para">
+        A comprehensive redesign of an enterprise corporate web presence. The focus was establishing brand credibility, clarifying service offerings, and driving high-intent business inquiries. The design employs restrained editorial typography, deliberate visual hierarchy, and clean spatial relationships to project stability and technological sophistication.
+      </p>
+
+      <hr class="ov-divider">
+
+      <h3 class="ov-heading"><span class="ov-heading-num">07</span> User Flows and Information Architecture</h3>
+      <p class="ov-flow-intro">High-conversion corporate visitor trajectory.</p>
+
+      <div class="ov-flow-diagram">
+        <div class="ov-flow-label">Platform Architecture — 4 Core Flows</div>
+        <div class="ov-flow-row">
+          <div class="ov-node first">
+            <span class="ov-node-step">01</span>
+            <span class="ov-node-title">Enterprise Hero</span>
+            <span class="ov-node-desc">Clear value prop &amp; market credibility</span>
+          </div>
+          <span class="ov-arrow">→</span>
+          <div class="ov-node">
+            <span class="ov-node-step">02</span>
+            <span class="ov-node-title">Service Verticals</span>
+            <span class="ov-node-desc">Interactive capability matrices</span>
+          </div>
+          <span class="ov-arrow">→</span>
+          <div class="ov-node">
+            <span class="ov-node-step">03</span>
+            <span class="ov-node-title">Proof &amp; Leadership</span>
+            <span class="ov-node-desc">Corporate governance &amp; case credentials</span>
+          </div>
+          <span class="ov-arrow">→</span>
+          <div class="ov-node">
+            <span class="ov-node-step">04</span>
+            <span class="ov-node-title">Executive Inquiry</span>
+            <span class="ov-node-desc">Targeted B2B consultation request form</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    /* Scroll progress */
+    const bar = document.getElementById('scroll-progress');
+    if (bar) {
+      window.addEventListener('scroll', () => {
+        const total = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = total > 0 ? (window.scrollY / total * 100) + '%' : '0%';
+      }, { passive: true });
+    }
+
+    /* Tab switching */
+    const tabs   = document.querySelectorAll('.ov-tab');
+    const panels = document.querySelectorAll('.ov-panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        panels.forEach(p => p.classList.remove('active'));
+        const target = document.getElementById('panel-' + tab.dataset.panel);
+        if (target) target.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
